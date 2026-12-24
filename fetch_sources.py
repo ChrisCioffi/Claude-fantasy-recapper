@@ -247,7 +247,13 @@ def main():
     try:
         _, st = get("https://api.sleeper.app/v1/state/nfl")
         st = json.loads(st)
-        ew, code = espn_weekly_ranks(st["season"], int(st["week"]))
+        for _ in range(3):   # the API sometimes cuts the response short; a retry usually works
+            try:
+                ew, code = espn_weekly_ranks(st["season"], int(st["week"]))
+            except ValueError as ex:
+                ew, code = None, str(ex)
+            if ew:
+                break
     except Exception as ex:   # never let one source stop the rest
         ew, code = None, str(ex)
     if ew:
