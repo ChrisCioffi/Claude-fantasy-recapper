@@ -36,7 +36,8 @@ CBS = "https://www.cbssports.com"
 CBS_INDEXES = ["/fantasy/football/", "/fantasy/football/news/", "/fantasy/football/rankings/"]
 # ESPN columns that reuse one article id all season (updated weekly)
 ESPN_FIXED = {"49803708": "Karabell flex and superflex rankings",
-              "50573832": "Karabell flex and superflex rankings"}
+              "50573832": "Karabell flex and superflex rankings",
+              "50910582": "Karabell flex and superflex rankings"}
 ESPN_NEWS = "https://site.api.espn.com/apis/site/v2/sports/football/nfl/news?limit=100"
 ESPN_CONTENT = "https://content.core.api.espn.com/v1/sports/news/{}"
 ESPN_PLAYERS = ("https://lm-api-reads.fantasy.espn.com/apis/v3/games/ffl/seasons/{season}/segments/0/"
