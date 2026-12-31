@@ -257,12 +257,18 @@ def main():
     notes = "".join(f"<li>{e(n)}</li>" for n in R.get("notes", []))
     srcs = "".join(f'<li><a href="{e(s["url"])}" target="_blank" rel="noopener">{e(s["label"])}</a>' + (f" · {e(s['status'])}" if s.get("status") else "") + "</li>"
                    if s.get("url") else f"<li>{e(s['label'])}" + (f" · {e(s['status'])}" if s.get("status") else "") + "</li>" for s in R.get("sources", []))
-    print(f"""<title>Daily Lineup Desk</title>
+    print(f"""<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daily Lineup Desk</title>
+<meta name="claude:search" content="A daily fantasy football briefing for two Sleeper leagues. It lists the moves to make today, with win odds, the lineup to set with CBS and ESPN ranks for each player, and links to the articles behind each call. Styled like a sports desk sheet in green and amber, phone-first.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800&family=IBM+Plex+Mono:wght@400;600;700&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap">
 <style>{CSS}</style>
+</head><body>
 <main>
   <header>
     <div class="eyebrow">Sleeper · Week {e(R.get('week', ''))} · {e(R.get('date', ''))}{(' · updated ' + e(R['updated'])) if R.get('updated') else ''}</div>
@@ -273,7 +279,8 @@ def main():
   {''.join(league(L) for L in R.get('leagues', []))}
   <footer>Rankings: CBS weekly PPR and ESPN superflex lists, blended with Sleeper's projections. Win odds come from 20,000 simulated games. Nothing is entered on Sleeper for you.
     {f'<ul>{srcs}</ul>' if srcs else ''}</footer>
-</main>""")
+</main>
+</body></html>""")
 
 
 if __name__ == "__main__":
